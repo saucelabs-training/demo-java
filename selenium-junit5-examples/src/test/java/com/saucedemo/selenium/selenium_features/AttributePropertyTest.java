@@ -3,9 +3,11 @@ package com.saucedemo.selenium.selenium_features;
 import com.saucedemo.selenium.TestBase;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 
 public class AttributePropertyTest extends TestBase {
+  private static final String BASE_URL = "https://the-internet.herokuapp.com";
 
   @BeforeEach
   public void setup(TestInfo testInfo) {
@@ -30,8 +32,8 @@ public class AttributePropertyTest extends TestBase {
   @DisplayName("getDomProperty returns false, getDomAttribute returns null")
   @Test
   public void domPropertyReturnsFalseInsteadOfNullForBoolean() {
-    driver.navigate().to("http://watir.com/examples/forms_with_input_elements.html");
-    WebElement element = driver.findElement(By.id("new_user_interests_books"));
+    driver.navigate().to(BASE_URL + "/checkboxes");
+    WebElement element = driver.findElement(By.cssSelector("#checkboxes input:nth-of-type(2)"));
 
     Assertions.assertEquals("true", element.getAttribute("checked"));
     Assertions.assertEquals("true", element.getDomProperty("checked"));
@@ -45,14 +47,15 @@ public class AttributePropertyTest extends TestBase {
   @DisplayName("getDomProperty Boolean result updates, getDomAttribute does not")
   @Test
   public void attributePropertyDoesNotUpdateBoolean() {
-    driver.navigate().to("http://watir.com/examples/forms_with_input_elements.html");
-    WebElement element = driver.findElement(By.id("new_user_interests_books"));
+    driver.navigate().to(BASE_URL + "/checkboxes");
+    WebElement element = driver.findElement(By.cssSelector("#checkboxes input:nth-of-type(2)"));
 
     Assertions.assertEquals("true", element.getAttribute("checked"));
     Assertions.assertEquals("true", element.getDomAttribute("checked"));
     Assertions.assertEquals("true", element.getDomProperty("checked"));
 
-    element.click();
+    // This page's click handler also updates the attribute, so change only the property.
+    ((JavascriptExecutor) driver).executeScript("arguments[0].checked = false;", element);
 
     Assertions.assertNull(element.getAttribute("checked"));
     Assertions.assertEquals("false", element.getDomProperty("checked"));
@@ -62,49 +65,47 @@ public class AttributePropertyTest extends TestBase {
   @DisplayName("getDomProperty String result updates, getDomAttribute does not")
   @Test
   public void attributePropertyDoesNotUpdateString() {
-    driver.navigate().to("http://watir.com/examples/forms_with_input_elements.html");
-    WebElement element = driver.findElement(By.id("new_user_occupation"));
+    driver.navigate().to(BASE_URL + "/login");
+    WebElement element = driver.findElement(By.id("username"));
 
-    Assertions.assertEquals("Developer", element.getAttribute("value"));
-    Assertions.assertEquals("Developer", element.getDomAttribute("value"));
-    Assertions.assertEquals("Developer", element.getDomProperty("value"));
+    Assertions.assertEquals("", element.getAttribute("value"));
+    Assertions.assertNull(element.getDomAttribute("value"));
+    Assertions.assertEquals("", element.getDomProperty("value"));
 
-    element.clear();
-    element.sendKeys("Engineer");
+    element.sendKeys("tomsmith");
 
-    Assertions.assertEquals("Engineer", element.getAttribute("value"));
-    Assertions.assertEquals("Developer", element.getDomAttribute("value"));
-    Assertions.assertEquals("Engineer", element.getDomProperty("value"));
+    Assertions.assertEquals("tomsmith", element.getAttribute("value"));
+    Assertions.assertNull(element.getDomAttribute("value"));
+    Assertions.assertEquals("tomsmith", element.getDomProperty("value"));
   }
 
   @DisplayName("getDomAttribute is what is in the DOM, getDomProperty may includes parsing")
   @Test
   public void urlValues() {
-    driver.navigate().to("http://watir.com/examples/non_control_elements.html");
-    WebElement element = driver.findElement(By.id("link_3"));
+    driver.navigate().to(BASE_URL + "/");
+    WebElement element = driver.findElement(By.linkText("A/B Testing"));
 
-    Assertions.assertEquals(
-        "http://watir.com/examples/forms_with_input_elements.html", element.getDomProperty("href"));
-    Assertions.assertEquals("forms_with_input_elements.html", element.getDomAttribute("href"));
+    Assertions.assertEquals(BASE_URL + "/abtest", element.getDomProperty("href"));
+    Assertions.assertEquals("/abtest", element.getDomAttribute("href"));
   }
 
   @DisplayName("getDomProperty is case sensitive, getDomAttribute is not")
   @Test
   public void caseSensitivity() {
-    driver.navigate().to("http://watir.com/examples/forms_with_input_elements.html");
-    WebElement element = driver.findElement(By.name("new_user_email"));
+    driver.navigate().to(BASE_URL + "/login");
+    WebElement element = driver.findElement(By.name("username"));
 
-    Assertions.assertEquals("new_user_email", element.getDomAttribute("nAme"));
+    Assertions.assertEquals("username", element.getDomAttribute("nAme"));
     Assertions.assertNull(element.getDomProperty("nAme"));
   }
 
   @DisplayName("property className is equivalent to attribute class")
   @Test
   public void className() {
-    driver.navigate().to("http://watir.com/examples/forms_with_input_elements.html");
-    WebElement element = driver.findElement(By.id("new_user_first_name"));
+    driver.navigate().to(BASE_URL + "/login");
+    WebElement element = driver.findElement(By.cssSelector("button[type='submit']"));
 
-    Assertions.assertEquals("name", element.getDomProperty("className"));
-    Assertions.assertEquals("name", element.getDomAttribute("class"));
+    Assertions.assertEquals("radius", element.getDomProperty("className"));
+    Assertions.assertEquals("radius", element.getDomAttribute("class"));
   }
 }
