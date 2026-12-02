@@ -111,9 +111,8 @@ public class SauceSession {
             response
                 .headers()
                 .firstValue("Location")
-                .orElseThrow(
-                    () ->
-                        new SauceSessionException("Sauce responded 303 without a Location header"));
+                .orElseThrow(() ->
+                    new SauceSessionException("Sauce responded 303 without a Location header"));
         nextUrl = location.startsWith("http") ? location : (region(url) + location);
         method = "GET";
       }

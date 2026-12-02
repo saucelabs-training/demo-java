@@ -4,6 +4,7 @@ import com.saucedemo.selenium.TestBase;
 import java.util.Map;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
 import org.openqa.selenium.By;
@@ -26,6 +27,9 @@ public class FirefoxContextTest extends TestBase {
     startSession(firefoxOptions, sauceOptions);
   }
 
+  @Disabled(
+      "Firefox 161+ allows chrome context only when MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 is set in"
+          + " its environment, and the moz:firefoxOptions env capability does not set it here")
   @Test
   public void changePrefs() {
     driver.get("https://www.google.com");
