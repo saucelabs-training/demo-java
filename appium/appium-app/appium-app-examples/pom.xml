@@ -10,9 +10,9 @@
   <version>1.0-SNAPSHOT</version>
 
   <properties>
-    <maven.surefire.version>3.6.0</maven.surefire.version>
-    <appium.version>10.1.1</appium.version>
-    <selenium.version>4.50.0</selenium.version>
+    <maven.surefire.version>3.6.1</maven.surefire.version>
+    <appium.version>11.1.0</appium.version>
+    <selenium.version>4.54.0</selenium.version>
     <maven.compiler.source>21</maven.compiler.source>
     <maven.compiler.target>21</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

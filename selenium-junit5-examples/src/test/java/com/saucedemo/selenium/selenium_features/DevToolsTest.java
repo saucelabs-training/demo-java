@@ -43,13 +43,13 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.devtools.DevTools;
 import org.openqa.selenium.devtools.HasDevTools;
 import org.openqa.selenium.devtools.NetworkInterceptor;
-import org.openqa.selenium.devtools.v154.browser.Browser;
-import org.openqa.selenium.devtools.v154.emulation.Emulation;
-import org.openqa.selenium.devtools.v154.network.Network;
-import org.openqa.selenium.devtools.v154.network.model.Headers;
-import org.openqa.selenium.devtools.v154.performance.Performance;
-import org.openqa.selenium.devtools.v154.performance.model.Metric;
-import org.openqa.selenium.devtools.v154.runtime.Runtime;
+import org.openqa.selenium.devtools.v158.browser.Browser;
+import org.openqa.selenium.devtools.v158.emulation.Emulation;
+import org.openqa.selenium.devtools.v158.network.Network;
+import org.openqa.selenium.devtools.v158.network.model.Headers;
+import org.openqa.selenium.devtools.v158.performance.Performance;
+import org.openqa.selenium.devtools.v158.performance.model.Metric;
+import org.openqa.selenium.devtools.v158.runtime.Runtime;
 import org.openqa.selenium.logging.HasLogEvents;
 import org.openqa.selenium.remote.Augmenter;
 import org.openqa.selenium.remote.http.ClientConfig;
@@ -336,13 +336,12 @@ public class DevToolsTest extends TestBase {
         new NetworkInterceptor(
             driver,
             Route.matching(req -> true)
-                .to(
-                    () ->
-                        req ->
-                            new HttpResponse()
-                                .setStatus(200)
-                                .addHeader("Content-Type", MediaType.HTML_UTF_8.toString())
-                                .setContent(Contents.utf8String("Creamy, delicious cheese!"))))) {
+                .to(() ->
+                    req ->
+                        new HttpResponse()
+                            .setStatus(200)
+                            .addHeader("Content-Type", MediaType.HTML_UTF_8.toString())
+                            .setContent(Contents.utf8String("Creamy, delicious cheese!"))))) {
 
       driver.get("https://www.selenium.dev/selenium/web/blank.html");
     }
@@ -358,12 +357,11 @@ public class DevToolsTest extends TestBase {
     byte[] catAndDog = Files.readAllBytes(path);
     Routable replaceImage =
         Route.matching(req -> req.getUri().contains("picsum.photos"))
-            .to(
-                () ->
-                    req ->
-                        new HttpResponse()
-                            .addHeader("Content-Type", JPEG.toString())
-                            .setContent(Contents.bytes(catAndDog)));
+            .to(() ->
+                req ->
+                    new HttpResponse()
+                        .addHeader("Content-Type", JPEG.toString())
+                        .setContent(Contents.bytes(catAndDog)));
 
     try (NetworkInterceptor ignore = new NetworkInterceptor(driver, replaceImage)) {
       driver.get(APP_URL.toString());
@@ -391,21 +389,20 @@ public class DevToolsTest extends TestBase {
     Routable apiPost =
         Route.matching(
                 req -> req.getUri().contains("items") && req.getMethod().equals(HttpMethod.POST))
-            .to(
-                () ->
-                    req ->
-                        new HttpResponse()
-                            .addHeader("Content-Type", "application/json; charset=utf-8")
-                            .setStatus(200)
-                            .setContent(
-                                Contents.asJson(
-                                    ImmutableMap.of(
-                                        "id",
-                                        "f2a5514c-f451-43a6-825c-8753a2566d6e",
-                                        "name",
-                                        mockedItem,
-                                        "completed",
-                                        false))));
+            .to(() ->
+                req ->
+                    new HttpResponse()
+                        .addHeader("Content-Type", "application/json; charset=utf-8")
+                        .setStatus(200)
+                        .setContent(
+                            Contents.asJson(
+                                ImmutableMap.of(
+                                    "id",
+                                    "f2a5514c-f451-43a6-825c-8753a2566d6e",
+                                    "name",
+                                    mockedItem,
+                                    "completed",
+                                    false))));
 
     try (NetworkInterceptor ignore = new NetworkInterceptor(driver, apiPost)) {
       driver.get(APP_URL.toString());

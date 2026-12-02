@@ -4,23 +4,25 @@ package com.saucedemo.pages;
 import static com.saucedemo.Constants.WEB_URL;
 
 import java.util.Map;
-import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
 
 /** All page objects inherit from the base page. */
 public abstract class AbstractBasePage {
-  protected final RemoteWebDriver driver;
+  protected final WebDriver driver;
 
-  public AbstractBasePage(RemoteWebDriver driver) {
+  public AbstractBasePage(WebDriver driver) {
     this.driver = driver;
   }
 
-  public RemoteWebDriver getDriver() {
+  public WebDriver getDriver() {
     return this.driver;
   }
 
   /** Executes a visual test. */
   public final void takeSnapshot() {
-    driver.executeScript("/*@visual.snapshot*/", this.getClass().getSimpleName());
+    ((JavascriptExecutor) driver)
+        .executeScript("/*@visual.snapshot*/", this.getClass().getSimpleName());
   }
 
   public void visit() {
@@ -36,6 +38,6 @@ public abstract class AbstractBasePage {
    */
   @SuppressWarnings("unchecked")
   public Map<String, Object> getVisualResults() {
-    return (Map<String, Object>) driver.executeScript("/*@visual.end*/");
+    return (Map<String, Object>) ((JavascriptExecutor) driver).executeScript("/*@visual.end*/");
   }
 }

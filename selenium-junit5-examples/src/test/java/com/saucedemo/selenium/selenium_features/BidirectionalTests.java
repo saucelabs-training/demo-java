@@ -85,11 +85,10 @@ public class BidirectionalTests extends TestBase {
   void basicAuth() {
     try (Network network = new Network(driver)) {
       network.addIntercept(new AddInterceptParameters(InterceptPhase.AUTH_REQUIRED));
-      network.onAuthRequired(
-          responseDetails ->
-              network.continueWithAuth(
-                  responseDetails.getRequest().getRequestId(),
-                  new UsernameAndPassword("admin", "admin")));
+      network.onAuthRequired(responseDetails ->
+          network.continueWithAuth(
+              responseDetails.getRequest().getRequestId(),
+              new UsernameAndPassword("admin", "admin")));
       driver.get("https://the-internet.herokuapp.com/basic_auth");
       String successMessage = "Congratulations! You must have the proper credentials.";
       WebElement elementMessage = driver.findElement(By.tagName("p"));
@@ -125,16 +124,15 @@ public class BidirectionalTests extends TestBase {
     CopyOnWriteArrayList<String> contentType = new CopyOnWriteArrayList<>();
     try (Network network = new Network(driver)) {
       network.addIntercept(new AddInterceptParameters(InterceptPhase.BEFORE_REQUEST_SENT));
-      network.onBeforeRequestSent(
-          beforeRequestSent -> {
-            Optional<Header> maybeContentType =
-                beforeRequestSent.getRequest().getHeaders().stream()
-                    .filter(header -> header.getName().equalsIgnoreCase("Host"))
-                    .findFirst();
-            maybeContentType.ifPresent(header -> contentType.add(header.getValue().getValue()));
-            network.continueRequest(
-                new ContinueRequestParameters(beforeRequestSent.getRequest().getRequestId()));
-          });
+      network.onBeforeRequestSent(beforeRequestSent -> {
+        Optional<Header> maybeContentType =
+            beforeRequestSent.getRequest().getHeaders().stream()
+                .filter(header -> header.getName().equalsIgnoreCase("Host"))
+                .findFirst();
+        maybeContentType.ifPresent(header -> contentType.add(header.getValue().getValue()));
+        network.continueRequest(
+            new ContinueRequestParameters(beforeRequestSent.getRequest().getRequestId()));
+      });
       driver.get("https://www.selenium.dev/selenium/web/blank.html");
       wait.until(_d -> contentType.size() > 1);
       Assertions.assertEquals("www.selenium.dev", contentType.get(0));

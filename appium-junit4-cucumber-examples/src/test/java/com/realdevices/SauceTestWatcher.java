@@ -3,10 +3,9 @@ package com.realdevices;
 import io.appium.java_client.AppiumDriver;
 import org.junit.rules.TestWatcher;
 import org.junit.runner.Description;
-import org.openqa.selenium.remote.RemoteWebDriver;
 
 public class SauceTestWatcher extends TestWatcher {
-    private RemoteWebDriver driver;
+    private AppiumDriver driver;
 
     public void setDriver(AppiumDriver driver)
     {
