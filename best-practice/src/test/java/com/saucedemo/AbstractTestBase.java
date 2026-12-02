@@ -6,7 +6,8 @@ import org.junit.Rule;
 import org.junit.rules.TestName;
 import org.junit.rules.TestWatcher;
 import org.junit.runner.Description;
-import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
 
 /** All Tests need to extend this class to get the correct behavior. */
 public abstract class AbstractTestBase {
@@ -24,14 +25,14 @@ public abstract class AbstractTestBase {
       };
 
   @Rule public SauceTestWatcher resultReportingTestWatcher = new SauceTestWatcher();
-  protected RemoteWebDriver driver;
+  protected WebDriver driver;
 
   /** Custom TestWatcher for Sauce Labs projects. */
   public class SauceTestWatcher extends TestWatcher {
     @Override
     protected void succeeded(Description description) {
       if (driver != null) {
-        driver.executeScript("sauce:job-result=passed");
+        ((JavascriptExecutor) driver).executeScript("sauce:job-result=passed");
         driver.quit();
       }
     }
@@ -39,7 +40,7 @@ public abstract class AbstractTestBase {
     @Override
     protected void failed(Throwable e, Description description) {
       if (driver != null) {
-        driver.executeScript("sauce:job-result=failed");
+        ((JavascriptExecutor) driver).executeScript("sauce:job-result=failed");
         driver.quit();
       }
     }

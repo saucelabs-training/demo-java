@@ -3,7 +3,7 @@ package com.saucedemo.pages;
 import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 /** Page Object for Login page. */
@@ -12,7 +12,7 @@ public class LoginPage extends AbstractBasePage {
   private final By passwordFieldLocator = By.id("password");
   private final By submitButtonLocator = By.id("login-button");
 
-  public LoginPage(RemoteWebDriver driver) {
+  public LoginPage(WebDriver driver) {
     super(driver);
   }
 

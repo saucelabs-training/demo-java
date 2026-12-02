@@ -2,14 +2,14 @@ package com.saucedemo.pages;
 
 import java.time.Duration;
 import org.openqa.selenium.By;
-import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 /** Page Object representing Products page. */
 public class ProductsPage extends AbstractBasePage {
 
-  public ProductsPage(RemoteWebDriver driver) {
+  public ProductsPage(WebDriver driver) {
     super(driver);
   }
 
